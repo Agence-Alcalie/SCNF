@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quai Nord 2027, l'offre Alcalie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  proposition commerciale d'agence éditoriale : claire, chaleureuse, sûre d'elle
+   IDEA   un quai de gare : le site se lit comme un tableau des départs, chaque numéro est un train qui part à l'heure
+   PICTURE le tableau d'affichage du cycle de 14 jours, de J-14 à la parution avant 7 h
+   COLOUR bleu marine Alcalie, vert d'eau, jaune signal pour ce qui reste à compléter
+   TYPE   Poppins, la police de l'offre
+   LAYOUT bandeau marine titre + tableau ; bandes pleine largeur par partie ; tout s'empile sous 600px */
+:root{color-scheme:light dark;--bg:light-dark(#FAFBF9,#10142B);--ink:light-dark(#1E2230,#EEF1F7);--soft:light-dark(#4A5160,#B9C0D3);--navy:#283583;--hd:light-dark(#283583,#AFC0FF);--mint:light-dark(#E6F3EC,#1B2442);--green:#95CDAE;--deep:light-dark(#2C7A55,#95CDAE);--line:light-dark(#CFDDD4,#2E3858);--todo:#FFE07A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.todo{background:var(--todo);color:#1E2230;font-weight:600;padding:1px 7px;border-radius:5px;white-space:normal}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:1px solid #3a4796}
+nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding:0 max(5vw,16px);scrollbar-width:none}
+nav b{color:var(--green);margin-right:18px;white-space:nowrap;font-size:15px}
+nav a{flex:none;color:#E6EAF5;text-decoration:none;font-size:14px;padding:16px 10px;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--green);outline:none}
+.hero{background:var(--navy);color:#F4F6FA}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.client{color:var(--green);font-weight:600;font-size:15px;line-height:1.5}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.03;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.hero h1 span{color:var(--green);display:block}
+.hero .lead{font-size:clamp(18px,2vw,22px);max-width:30em}
+.hero .meta{margin-top:28px;padding-top:18px;border-top:2px solid var(--green);font-size:14px;color:#C9D0E6;display:flex;flex-wrap:wrap;gap:6px 24px}
+.board{background:#0E1230;border-radius:16px;padding:22px;box-shadow:0 0 0 6px #1C2566,0 24px 40px -20px #000a}
+.board .bh{display:flex;justify-content:space-between;color:var(--green);font-weight:700;font-size:14px;padding:0 4px 12px;border-bottom:1px solid #2B3470}
+.brow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 4px;border-bottom:1px dashed #2B3470;font-size:15px}
+.brow .j{color:#FFE07A;font-weight:700;font-variant-numeric:tabular-nums}
+.brow .w{color:#F4F6FA}
+.brow .q{color:#9FB0E8;font-size:13px;white-space:nowrap}
+.brow.go{background:#16204F;border-radius:8px}
+.brow.go .w{color:var(--green);font-weight:600}
+.blink{animation:bl 1.6s steps(2) infinite}
+@keyframes bl{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}html{scroll-behavior:auto}}
+.figs{background:var(--green);color:#1E2230}
+.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:20px}
+.fig b{display:block;font-size:clamp(32px,4vw,48px);line-height:1.05;color:#1C2566;white-space:nowrap}
+.fig span{font-size:14px;font-weight:500}
+.part{display:flex;align-items:baseline;gap:16px;margin-bottom:12px}
+.part .n{font-weight:700;color:var(--deep);font-size:15px}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.02em;color:var(--hd);text-wrap:balance;max-width:20em}
+.intro{font-size:17px;color:var(--soft);max-width:44em;margin-top:14px}
+h3{font-size:19px;line-height:1.3;color:var(--hd)}
+.blk{margin-top:clamp(28px,4vw,48px)}
+.blk>h3.sub{font-size:22px;margin-bottom:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--mint);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card p{font-size:15.5px}
+.alt{background:var(--mint)}
+.alt .card{background:var(--bg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy);color:#F4F6FA;text-align:left;padding:11px 14px;font-weight:600}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+td.l{font-weight:600;color:var(--hd);width:26%}
+td.m{color:var(--soft)}
+.r{text-align:right;white-space:nowrap}
+.nw{white-space:nowrap}
+tr.var td{background:color-mix(in srgb,var(--green) 22%,transparent)}
+tr.tot td{font-weight:700;color:var(--hd);border-top:2px solid var(--hd);border-bottom:0}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+.statement{background:var(--navy);color:#F4F6FA}
+.statement .k{color:var(--green);font-weight:600;font-size:15px}
+.statement h2{color:#F4F6FA;font-size:clamp(36px,5.4vw,64px);margin:10px 0 22px}
+.statement p{font-size:clamp(17px,1.8vw,20px);max-width:44em;margin-bottom:12px}
+.statement .small{font-size:14px;color:#C9D0E6;font-style:italic}
+.flag{margin-top:18px;background:var(--navy);color:#F4F6FA;border-radius:14px;padding:18px 22px;font-size:15.5px}
+.flag b{color:var(--green)}
+.pages{display:grid;gap:0}
+.pg{display:grid;grid-template-columns:11em minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.pg .k{font-weight:700;color:var(--deep)}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:stretch}
+.ph{border:3px dashed var(--hd);border-radius:16px;display:grid;place-items:center;text-align:center;padding:36px;min-height:240px;color:var(--hd);font-weight:600;gap:10px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{background:var(--mint);border-radius:14px;padding:20px;border-top:6px solid var(--navy);display:flex;flex-direction:column;gap:8px}
+.step .sn{font-size:36px;font-weight:700;color:var(--deep);line-height:1}
+.step .sd{font-weight:700;font-size:14px}
+.step p{font-size:14.5px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:18px}
+.person .role{color:var(--deep);font-weight:600;font-size:14px}
+.person .mis{border-top:2px solid var(--green);padding-top:10px;font-weight:600;color:var(--hd);font-size:15px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:22px}
+.ref{border-top:4px solid var(--hd);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.ref .role{color:var(--deep);font-weight:600;font-size:14px}
+.ref p{font-size:14.5px}
+footer{background:var(--navy);color:#F4F6FA}
+footer h2{color:var(--green)}
+footer .grid3{margin-top:28px}
+footer h3{color:var(--green)}
+footer p{font-size:15px;color:#E6EAF5}
+.draft{background:var(--todo);color:#1E2230;font-size:14px;text-align:center;padding:8px 16px;font-weight:500}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid4,.grid3,.grid2,.steps{grid-template-columns:minmax(0,1fr)}.pg{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:13.5px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-weight:500}.stack td:empty{display:none}td.l{width:auto}.brow{grid-template-columns:48px minmax(0,1fr)}.brow .q{display:none}}
+</style></head><body>
+<p class="draft">Version de travail : les éléments surlignés en jaune sont à compléter par Alcalie avant envoi.</p>
+<nav aria-label="Sections"><div class="wrap"><b>Quai Nord 2027</b><a href="#demande">Votre demande</a><a href="#intention">Note d'intention</a><a href="#graphique">Piste graphique</a><a href="#methode">Méthode</a><a href="#equipe">Équipe</a><a href="#prix">Bordereau</a><a href="#atouts">Atouts</a><a href="#references">Références</a><a href="#contact">Contact</a></div></nav>
+<header class="hero band"><div class="wrap"><div>
+<p class="client">SNCF Hauts-de-France · Direction de la communication régionale</p>
+<h1>Quai Nord <span>Nouvelle formule 2027</span></h1>
+<p class="lead">Donner la parole au terrain, au rythme de la quinzaine. Journal interne papier et digital : conception, rédaction, réalisation.</p>
+<p class="meta"><span>Offre Alcalie</span><span>8 janvier 2027</span><span>Premier numéro le 6 avril 2027</span></p></div>
+<div class="board" role="img" aria-label="Tableau des départs : le cycle de 14 jours d'un numéro, de la conférence de rédaction à la parution avant 7 h"><div class="bh"><span>Prochain départ : un numéro tous les 15 jours</span><span class="blink">●</span></div>
+<div class="brow"><span class="j">J-14</span><span class="w">Conférence de rédaction</span><span class="q">Avec vous</span></div><div class="brow"><span class="j">J-13</span><span class="w">Reportages sur site</span><span class="q">Alcalie</span></div><div class="brow"><span class="j">J-7</span><span class="w">Mise en page papier et digital</span><span class="q">Studio</span></div><div class="brow"><span class="j">J-6</span><span class="w">BAT 1 puis BAT 2</span><span class="q">SNCF</span></div><div class="brow"><span class="j">J-3</span><span class="w">Prépresse et impression</span><span class="q">Imprimeur</span></div><div class="brow go"><span class="j">J</span><span class="w">Parution avant 7 h</span><span class="q">120 points</span></div>
+</div></div></header>
+<section class="figs band" aria-label="Chiffres clés"><div class="wrap">
+<div class="fig"><b>9 000</b><span>collaborateurs</span></div><div class="fig"><b>70 %</b><span>sans poste informatique fixe</span></div><div class="fig"><b>24</b><span>numéros par an</span></div><div class="fig"><b>6 500</b><span>exemplaires par numéro</span></div><div class="fig"><b>7 h</b><span>livraison sur 120 points de dépôt</span></div></div></section>
+
+<section id="demande" class="band"><div class="wrap">
+<p class="part"><span class="n">Partie 1</span></p><h2>Faire de Quai Nord le journal du terrain</h2>
+<p class="intro">Quai Nord est aujourd'hui un mensuel papier de 12 pages. Selon l'enquête de lectorat 2026, sa maquette est jugée datée, son contenu institutionnel, et les agents de terrain le reçoivent tard ou pas du tout. Ses lecteurs sont d'abord sur le terrain : conducteurs, contrôleurs, agents d'escale, ateliers, chantiers, relayés en briefing par l'encadrement de proximité, mais aussi les fonctions support et 600 retraités.</p>
+<div class="blk"><h3 class="sub">Les quatre objectifs de la refonte</h3><div class="grid4"><article class="card"><h3>Donner la parole au terrain</h3><p>Au moins un sujet sur deux porté par des agents, des métiers et des sites de la région.</p></article><article class="card"><h3>Informer plus vite</h3><p>Passer du mensuel à la quinzaine, avec une version digitale disponible le jour même sur mobile.</p></article><article class="card"><h3>Moderniser l'identité</h3><p>Une maquette lisible et chaleureuse, fidèle à la charte du groupe sans ses codes institutionnels.</p></article><article class="card"><h3>Relier papier et digital, et mesurer</h3><p>Le papier pour les sites et les foyers, le digital pour la réactivité, la lecture suivie numéro par numéro.</p></article></div></div>
+<div class="blk"><h3 class="sub">Une rédaction complète, de la conférence à la parution</h3><div class="scroll"><table class="stack"><thead><tr><th>Mission</th><th>Ce que nous prenons en charge</th></tr></thead><tbody><tr><td class="l">Ligne éditoriale et conférence</td><td>Nouvelle ligne, rubriques et ton, revus chaque année ; conférence de rédaction tous les 15 jours (1 h, visio possible) avec 3 à 5 sujets terrain.</td></tr><tr><td class="l">Réseau de correspondants</td><td>Formation et animation d'une quinzaine de correspondants sur les sites, désignés avec les managers.</td></tr><tr><td class="l">Rédaction et reportages</td><td>Interviews, reportages sur site, portraits, articles ; réécriture des textes fournis ; secrétariat de rédaction, vérification des faits et des droits à l'image.</td></tr><tr><td class="l">Photo et vidéo</td><td>Au moins un reportage photo sur site par numéro ; tournage et montage d'une vidéo verticale de 60 à 90 secondes.</td></tr><tr><td class="l">Conception graphique et mise en page</td><td>Nouvelle maquette papier et gabarits digitaux, puis mise en page des 24 numéros (20 de 12 pages, 4 spéciaux de 16 pages).</td></tr><tr><td class="l">Fabrication et diffusion</td><td>Contrôle prépresse, BAT et relation imprimeur ; 6 500 exemplaires livrés avant 7 h sur 120 points de dépôt ; routage retraités en option.</td></tr><tr><td class="l">Version digitale et mesure</td><td>Lettre numérique, articles pour l'intranet, visuels écrans, QR code, accessibilité RGAA ; statistiques mensuelles et bilan semestriel.</td></tr></tbody></table></div></div>
+</div></section>
+
+<section id="intention" class="band alt"><div class="wrap">
+<p class="part"><span class="n">Partie 2</span></p><h2>Ce que dit l'enquête de lectorat, et nos réponses</h2>
+<div class="blk scroll"><table class="stack"><thead><tr><th>Axe de travail</th><th>Constat 2026</th><th>Recommandation Alcalie</th></tr></thead><tbody><tr><td class="l">Ligne éditoriale</td><td class="m">Contenu perçu comme « institutionnel »</td><td>Un journal du terrain : au moins un sujet sur deux porté par un agent, un métier ou un site ; l'actualité de l'entreprise racontée par ceux qui la vivent.</td></tr><tr><td class="l">Rythme et diffusion</td><td class="m">Un mensuel reçu tard, ou pas du tout, sur le terrain</td><td>La quinzaine et le jour J : papier livré avant 7 h sur les 120 points de dépôt, lettre numérique et intranet le même jour.</td></tr><tr><td class="l">Maquette</td><td class="m">Une maquette jugée datée</td><td>Une identité lisible et chaleureuse : grands visuels terrain, textes courts, niveaux de lecture clairs, charte du groupe sans ses codes institutionnels.</td></tr><tr><td class="l">Digital et mesure</td><td class="m">Un support papier, sans suivi de lecture</td><td>Un digital pensé pour le smartphone : lettre lue en deux minutes, vidéo verticale, QR codes, statistiques mensuelles et bilan semestriel.</td></tr></tbody></table></div>
+</div></section>
+<section class="statement band"><div class="wrap"><p class="k">Concept éditorial</p><h2>Le terrain en première page</h2>
+<p>Quai Nord raconte la région telle qu'elle se vit : sur les quais, dans les cabines, les ateliers et les chantiers. Chaque numéro part d'un agent, d'une équipe ou d'un site pour éclairer l'actualité de l'entreprise.</p>
+<p>Avec un réseau de correspondants formés, le terrain ne se contente plus d'être raconté : il propose ses sujets.</p>
+<p class="small">Notre approche éditoriale, les rubriques et la mécanique proposées sont des bases d'échanges, à affiner et valider avec vous lors du cadrage de février 2027.</p></div></section>
+<section class="band"><div class="wrap">
+<h2>Un chemin de fer en 4 familles de rubriques</h2>
+<div class="blk"><div class="grid4"><article class="card"><h3>À la une</h3><p>Le grand reportage : une double page d'immersion sur un site, un chantier ou une équipe de la région, portée par la photo.</p></article><article class="card"><h3>Le terrain</h3><p>Métiers, sites et visages : « Une journée avec », portraits, « Parole de correspondant ». Au moins la moitié des sujets.</p></article><article class="card"><h3>L'actu</h3><p>Comprendre l'entreprise : projets, chiffres clés et décryptages, l'actualité régionale expliquée simplement, en data-design.</p></article><article class="card"><h3>Pratique et vie d'équipe</h3><p>Utile au quotidien : sécurité, RH, agenda, brèves des sites, carnet et clin d'œil des retraités.</p></article></div><p class="flag"><b>Pour les 4 numéros spéciaux :</b> 4 pages de plus pour un dossier thématique, et un fil rouge choisi avec vous chaque année.</p></div>
+<div class="blk"><h3 class="sub">Un numéro de 12 pages qui se lit en 3 minutes ou en 30</h3><div class="pages"><div class="pg"><span class="k">p. 1</span><div><h3>Une couverture terrain</h3><p>Un visage ou un site de la région, jamais un logo.</p></div></div><div class="pg"><span class="k">Pages centrales</span><div><h3>Le grand reportage</h3><p>Une double page photo pour vivre un métier de l'intérieur.</p></div></div><div class="pg"><span class="k">1 page</span><div><h3>Portraits et paroles d'agents</h3><p>Des formats courts, en questions/réponses, pour donner la parole à chacun.</p></div></div><div class="pg"><span class="k">1 à 2 pages</span><div><h3>Brèves, chiffres et pratique</h3><p>Des contenus rapides, avec un QR code vers la vidéo ou la version longue.</p></div></div></div></div>
+<div class="blk"><h3 class="sub">Un journal papier et digital qui se répondent</h3><div class="grid2"><article class="card"><h3>La lettre numérique du jour J</h3><p>4 à 6 sujets courts, à lire en deux minutes sur smartphone, avec liens vers les articles complets.</p></article><article class="card"><h3>Des articles web pour l'intranet</h3><p>Livrés mis en forme dans vos gabarits, conformes au RGAA, avec un PDF accessible du numéro papier.</p></article><article class="card"><h3>Une vidéo verticale par numéro</h3><p>60 à 90 secondes tournées sur site, et des visuels pour les écrans d'information.</p></article><article class="card"><h3>Des passerelles et des chiffres</h3><p>Un QR code dans chaque numéro papier ; statistiques remises chaque mois (ouvertures, pages vues, vidéos, scans).</p></article></div><p class="flag"><b>En variante chiffrée à part : édition audio.</b> Un format audio court par numéro, pensé pour les conducteurs et les agents en mobilité, diffusé avec la lettre.</p></div>
+</div></section>
+
+<section id="graphique" class="band alt"><div class="wrap">
+<p class="part"><span class="n">Partie 3</span></p><h2>Piste graphique et fabrication</h2>
+<div class="blk split"><div><h3 class="sub">Une piste de maquette pour la nouvelle formule</h3><p>Comme demandé, nous présentons une couverture et une double page sur un sujet de terrain de la région : <span class="todo">À COMPLÉTER PAR LE STUDIO : métier, site ou équipe retenu</span>.</p><p style="margin-top:12px">Lignes directrices : une maquette lisible et chaleureuse, fidèle à la charte du groupe sans ses codes institutionnels.</p></div>
+<div class="ph"><span>Couverture et double page de la piste</span><span class="todo">Visuels à intégrer par le studio</span></div></div>
+<div class="blk"><h3 class="sub">Préconisations techniques pour la version imprimée</h3><div class="scroll"><table class="stack"><thead><tr><th>Poste</th><th>Préconisation</th></tr></thead><tbody><tr><td class="l">Format</td><td><span class="todo">À ARBITRER : A4 ou format magazine légèrement réduit</span></td></tr><tr><td class="l">Pagination et façonnage</td><td>12 pages courantes, 16 pages pour les 4 numéros spéciaux ; piqûre à cheval.</td></tr><tr><td class="l">Papier et impression</td><td>Recyclé ou certifié PEFC/FSC, non couché, quadrichromie, 6 500 ex. par numéro chez un imprimeur régional <span class="todo">À COMPLÉTER : nom et certifications</span>.</td></tr><tr><td class="l">Livraison</td><td>120 points de dépôt le jour J avant 7 h ; routage postal des retraités en option.</td></tr></tbody></table></div>
+<p class="flag"><b>Notre rôle :</b> contrôle prépresse, suivi des BAT et relation avec l'imprimeur, pour un journal conforme, livré à l'heure.</p></div>
+</div></section>
+
+<section id="methode" class="band"><div class="wrap">
+<p class="part"><span class="n">Partie 4</span></p><h2>Un numéro en 14 jours, un cycle sécurisé en 5 étapes</h2>
+<div class="blk steps"><div class="step"><span class="sn">1</span><span class="sd">J-14</span><h3>Conférence de rédaction</h3><p>3 à 5 sujets terrain proposés, choisis et arbitrés avec vous (1 h, visio possible).</p></div><div class="step"><span class="sn">2</span><span class="sd">J-13 à J-8</span><h3>Reportages et rédaction</h3><p>Interviews, photos et vidéo sur site, avec l'appui des correspondants.</p></div><div class="step"><span class="sn">3</span><span class="sd">J-7</span><h3>Mise en page papier et digital</h3><p>Maquette, lettre, articles web, vidéo et visuels écrans.</p></div><div class="step"><span class="sn">4</span><span class="sd">J-6 à J-4</span><h3>Deux BAT et corrections</h3><p>BAT 1 : corrections groupées en un envoi. BAT 2 : validation finale.</p></div><div class="step"><span class="sn">5</span><span class="sd">J-3 à J</span><h3>Fabrication et parution</h3><p>Contrôle prépresse, fichiers à l'imprimeur ; papier avant 7 h, lettre et intranet le jour J.</p></div></div>
+<p class="note">Le jour de parution, la conférence de rédaction du numéro suivant lance le cycle d'après : un rythme régulier, sans temps mort.</p>
+<div class="blk"><h3 class="sub">Tenir le rythme : 24 numéros par an, sans rupture</h3><div class="grid3"><article class="card"><h3>Continuité de l'équipe</h3><p>Un binôme formé au titre remplace le rédacteur ou la rédactrice en chef pendant ses congés : <span class="todo">À COMPLÉTER : nom</span>. Un planning annuel partagé dès février, avec congés et numéros spéciaux.</p></article><article class="card"><h3>Actualité urgente après le BAT 1</h3><p>Un sujet « froid » préparé d'avance cède sa place (1 page ou 1 brève), sans décaler la parution. Si l'information ne peut pas attendre : publication immédiate dans la lettre et sur l'intranet.</p></article><article class="card"><h3>Outils de partage et de validation</h3><p><span class="todo">À COMPLÉTER : outils d'Alcalie, ex. espace de partage, épreuves PDF annotables, tableau de suivi des sujets</span>. Un circuit court : un seul envoi de corrections groupées par BAT.</p></article></div><p class="flag"><b>Notre engagement :</b> garantir chaque parution à l'heure, en papier et en digital. Délai de prise en compte d'une urgence : <span class="todo">À COMPLÉTER, ex. sous 24 h</span>.</p></div>
+<div class="blk"><h3 class="sub">Le planning de lancement</h3><div class="scroll"><table class="stack"><thead><tr><th>Étape</th><th>Date</th><th>Qui</th></tr></thead><tbody><tr><td>Choix de l'agence</td><td class="nw">29 janvier 2027</td><td class="nw">SNCF</td></tr><tr><td>Réunion de lancement</td><td class="nw">1er février 2027</td><td class="nw">SNCF-Alcalie</td></tr><tr><td>Conception éditoriale et graphique : ligne, rubriques, maquette, gabarits</td><td class="nw">2 au 26 février</td><td class="nw">Alcalie</td></tr><tr><td>Présentation et ajustements</td><td class="nw"><span class="todo">À caler</span> fin février</td><td class="nw">SNCF-Alcalie</td></tr><tr><td>Formation initiale des correspondants</td><td class="nw"><span class="todo">À caler</span> début mars</td><td class="nw">Alcalie</td></tr><tr><td>Validation de la ligne éditoriale et de la maquette</td><td class="nw">5 mars 2027</td><td class="nw">SNCF</td></tr><tr><td>Production du numéro zéro</td><td class="nw">8 au 18 mars</td><td class="nw">Alcalie</td></tr><tr><td>Numéro zéro (test interne)</td><td class="nw">19 mars 2027</td><td class="nw">SNCF-Alcalie</td></tr><tr><td>Ajustements après le test</td><td class="nw">22 mars au 2 avril</td><td class="nw">Alcalie</td></tr><tr><td>Premier numéro de la nouvelle formule</td><td class="nw">6 avril 2027</td><td class="nw">SNCF-Alcalie</td></tr></tbody></table></div>
+<p class="note">Jalons du cahier des charges : 29 janvier, 1er février, 5 mars, 19 mars et 6 avril 2027. Les dates intermédiaires sont proposées et seront calées lors de la réunion de lancement.</p></div>
+</div></section>
+
+<section id="equipe" class="band alt"><div class="wrap">
+<h2>Une équipe éditoriale et créative dédiée</h2>
+<div class="blk team"><article class="card person"><h3>Florence Wozniak</h3><p class="role">Directrice associée et directrice conseils</p><p>Diplômée de l'IÉSEG. Rédactrice en chef d'un magazine économique régional, puis consultante et dirigeante d'Alcalie depuis 20 ans, experte en presse d'entreprise et édition à haute valeur ajoutée.</p><p class="mis">Copilotage général du marché, conception éditoriale de la nouvelle formule et conseil auprès de la direction de la communication.</p></article><article class="card person"><h3>Anne-Sophie Schoefs</h3><p class="role">Directrice de clientèle, interlocutrice dédiée</p><p>Diplômée en Info-Com, ancienne responsable de communication interne d'un grand groupe de la région, formée à la communication responsable et au pilotage de projets éditoriaux complexes.</p><p class="mis">Interlocutrice au quotidien : pilotage du cycle de 14 jours, des BAT, de la fabrication et des bilans semestriels.</p></article><article class="card person"><h3>Mélanie Augustynski</h3><p class="role">Directrice artistique</p><p>Directrice artistique chez Alcalie depuis plus de 15 ans, elle pilote le studio graphique et garantit la cohérence visuelle des projets.</p><p class="mis">Direction artistique de la nouvelle formule, papier et digitale, et cohérence numéro après numéro.</p></article><article class="card person"><h3>Amandine Luc</h3><p class="role">Directrice artistique</p><p>Directrice artistique chez Alcalie depuis 20 ans : création éditoriale, illustration et facilitation graphique.</p><p class="mis">Conception de la piste de maquette et des gabarits, mise en page des numéros en binôme avec Mélanie.</p></article><article class="card person"><h3>Ludivine Fasseu</h3><p class="role">Journaliste, rédactrice</p><p>Ancienne rédactrice en chef du magazine Pays du Nord, journaliste indépendante depuis près de 20 ans, fine connaisseuse des Hauts-de-France.</p><p class="mis"><span class="todo">À CONFIRMER</span> Pressentie comme rédactrice en chef dédiée : conférences de rédaction, reportages sur site, animation des correspondants. Temps de présence : <span class="todo">À COMPLÉTER</span>.</p></article></div>
+<div class="blk grid3"><div class="card"><h3>Notre réseau d'experts locaux</h3><p>Photographe et vidéaste <span class="todo">À COMPLÉTER : noms</span>, relecteurs professionnels, webdesigners : nos partenaires fidélisés.</p></div><div class="card"><h3>L'appui de Copylot Group</h3><p>Alcalie est l'une des 9 marques spécialisées du groupe Copylot, aux côtés de 15 agences Mediapilote : compétences digitales du réseau et services supports structurés.</p></div><div class="card"><h3>Le groupe en chiffres</h3><p>Création en 2001, 150 collaborateurs, 21 M€ de CA cumulés.</p></div></div>
+</div></section>
+
+<section id="prix" class="band"><div class="wrap">
+<p class="part"><span class="n">Partie 5</span></p><h2>Bordereau de prix</h2>
+<p class="intro">Les lignes reprennent exactement le bordereau A1 à A10 et la variante V1 du cahier des charges.</p>
+<div class="blk scroll"><table><thead><tr><th>Poste</th><th>Unité</th><th class="r">Qté / an</th><th class="r">Prix unitaire HT</th><th class="r">Total HT</th></tr></thead><tbody><tr><td><b>A1</b> Refonte : ligne éditoriale, maquette papier, gabarits digitaux</td><td class="nw">Forfait</td><td class="r">1</td><td class="r"><span class="todo">… €</span></td><td class="r"><span class="todo">… €</span></td></tr><tr><td><b>A2</b> Numéro courant 12 pages : conception, rédaction, photo, mise en page, suivi de fabrication</td><td class="nw">Numéro</td><td class="r">20</td><td class="r"><span class="todo">… €</span></td><td class="r"><span class="todo">… €</span></td></tr><tr><td><b>A3</b> Numéro spécial 16 pages</td><td class="nw">Numéro</td><td class="r">4</td><td class="r"><span class="todo">… €</span></td><td class="r"><span class="todo">… €</span></td></tr><tr><td><b>A4</b> Version digitale : lettre, articles web, visuels écrans</td><td class="nw">Numéro</td><td class="r">24</td><td class="r"><span class="todo">… €</span></td><td class="r"><span class="todo">… €</span></td></tr><tr><td><b>A5</b> Vidéo verticale 60 à 90 s</td><td class="nw">Unité</td><td class="r">24</td><td class="r"><span class="todo">… €</span></td><td class="r"><span class="todo">… €</span></td></tr><tr><td><b>A6</b> Impression 12 pages, 6 500 ex.</td><td class="nw">Numéro</td><td class="r">20</td><td class="r"><span class="todo">… €</span></td><td class="r"><span class="todo">… €</span></td></tr><tr><td><b>A7</b> Impression 16 pages, 6 500 ex.</td><td class="nw">Numéro</td><td class="r">4</td><td class="r"><span class="todo">… €</span></td><td class="r"><span class="todo">… €</span></td></tr><tr><td><b>A8</b> Routage retraités et livraison des 120 points de dépôt</td><td class="nw">Numéro</td><td class="r">24</td><td class="r"><span class="todo">… €</span></td><td class="r"><span class="todo">… €</span></td></tr><tr><td><b>A9</b> Animation du réseau de correspondants (formation initiale et suivi)</td><td class="nw">Forfait annuel</td><td class="r">1</td><td class="r"><span class="todo">… €</span></td><td class="r"><span class="todo">… €</span></td></tr><tr><td><b>A10</b> Bilans semestriels et statistiques</td><td class="nw">Forfait annuel</td><td class="r">1</td><td class="r"><span class="todo">… €</span></td><td class="r"><span class="todo">… €</span></td></tr><tr class="var"><td><b>V1</b> Variante : édition audio (podcast)</td><td class="nw">Numéro</td><td class="r">24</td><td class="r"><span class="todo">… €</span></td><td class="r"><span class="todo">… €</span></td></tr><tr class="tot"><td>Total annuel HT (hors variante)</td><td></td><td></td><td></td><td class="r"><span class="todo">… €</span></td></tr></tbody></table></div>
+<p class="note">Prix fermes la première année, en euros hors taxes, établis sur les quantités du cahier des charges. Numéro supplémentaire : <span class="todo">À COMPLÉTER</span> € HT. Tarif journalier hors forfait : <span class="todo">À COMPLÉTER</span> € HT. Facturation : <span class="todo">À COMPLÉTER : échéancier</span>, par exemple refonte facturée à la validation de la maquette, puis numéros au fil de l'eau. Règlement par virement.</p>
+</div></section>
+
+<section id="atouts" class="band alt"><div class="wrap"><h2>Pourquoi choisir Alcalie</h2><div class="blk"><div class="grid3"><article class="card"><h3>L'ancrage régional et la proximité</h3><p>Basée à Marcq-en-Barœul, notre équipe rejoint rapidement les sites des Hauts-de-France pour les reportages et les conférences de rédaction.</p></article><article class="card"><h3>Une expertise avérée en journal interne</h3><p>Plus de 10 magazines en file active, dont des journaux internes pour des entreprises à forte population de terrain (Veolia Agriculture, Ampere Electricity, Nocibé) : Alcalie maîtrise la périodicité et la parole collaborateur.</p></article><article class="card"><h3>Un engagement RSE affirmé</h3><p>Membre du Global Compact, adossée au Groupe Copylot (médaille EcoVadis), membre de Réseau Alliances : éco-conception éditoriale, gabarits optimisés, gâche papier limitée.</p></article></div></div></div></section>
+
+<section id="references" class="band"><div class="wrap"><h2>Nos références en presse interne et externe</h2>
+<p class="intro">Onze titres réalisés pour des entreprises et institutions des Hauts-de-France et au-delà. <span class="todo">À COMPLÉTER : durée des contrats, contacts clients, liens ou visuels</span></p>
+<div class="blk refs"><div class="ref"><h3>Chronopost</h3><span class="role">Webzine interne</span><p>Support digital bimestriel, une dizaine de rubriques. Conceptions éditoriale, fonctionnelle et graphique, développement, secrétariat de rédaction, mise en ligne, hébergement, maintenance.</p></div><div class="ref"><h3>Nocibé</h3><span class="role">Journal interne</span><p>Trimestriel, 16 pages. Co-conceptions éditoriale et graphique, secrétariat de rédaction, mise en page, conseil et impression.</p></div><div class="ref"><h3>Vilogia</h3><span class="role">Magazine des locataires</span><p>Quadrimestriel, 12 pages en deux versions. Conceptions éditoriale et graphique, secrétariat de rédaction, mise en page, conseil et numérisation.</p></div><div class="ref"><h3>Caisse d'Epargne Hauts de France</h3><span class="role">Magazine sociétaires</span><p>Biannuel, 64 pages. Comité de rédaction, rédaction, secrétariat de rédaction, mise en page, impression, routage, déclinaison digitale.</p></div><div class="ref"><h3>IÉSEG</h3><span class="role">Magazine d'entreprise</span><p>Bi-annuel, 20 pages. Conceptions éditoriale et graphique, comité de rédaction, rédaction, mise en page et conseil.</p></div><div class="ref"><h3>Veolia Agriculture</h3><span class="role">Magazine interne</span><p>Quadrimestriel, 12 pages. Conceptions éditoriale et graphique, rédaction, secrétariat de rédaction, mise en page, impression et conseil.</p></div><div class="ref"><h3>AMPERE Electricity</h3><span class="role">Magazine interne (3 usines Renault des Hauts-de-France)</span><p>Quadrimestriel, 20 pages. Co-conceptions éditoriale et graphique, secrétariat de rédaction, mise en page, numérisation et conseil.</p></div><div class="ref"><h3>Crédit Mutuel Nord Europe</h3><span class="role">Magazine interne</span><p>Quadrimestriel, 24 pages. Conceptions éditoriale et graphique, comité de rédaction, secrétariat de rédaction, mise en page et conseil.</p></div><div class="ref"><h3>CFE-CGC</h3><span class="role">Magazine des adhérents</span><p>Trimestriel, 56 pages. Conceptions éditoriale et graphique, secrétariat de rédaction, mise en page et conseil.</p></div><div class="ref"><h3>Norevie</h3><span class="role">Magazine des locataires</span><p>Trimestriel, 12 pages. Conceptions éditoriale et graphique, secrétariat de rédaction, mise en page, conseil.</p></div><div class="ref"><h3>GHICL</h3><span class="role">Magazine interne des hôpitaux de l'Institut catholique de Lille</span><p>Quadrimestriel, 16 pages. Conceptions éditoriale et graphique, rédaction, secrétariat de rédaction, mise en page, impression et conseil.</p></div></div></div></section>
+
+<footer id="contact" class="band"><div class="wrap"><h2>Merci</h2>
+<div class="grid3"><div><h3>Florence Wozniak</h3><p>06 38 83 39 17<br>f.wozniak@alcalie.fr</p></div><div><h3>Anne-Sophie Schoefs</h3><p>06 19 90 37 14<br>as.schoefs@alcalie.fr</p></div><div><h3>Alcalie</h3><p>Business Park, Bât A<br>87 rue du Molinel, 59700 Marcq-en-Barœul<br><a href="https://www.alcalie.fr">www.alcalie.fr</a></p></div></div></div></footer>
+<script>{const f=()=>{for(const tb of document.querySelectorAll('table.stack')){const h=[...tb.querySelectorAll('thead th')].map(x=>x.textContent);for(const r of tb.querySelectorAll('tbody tr'))[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}};f();}</script>
+</body></html>
